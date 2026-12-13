@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Santa Videos 🎅
 
-## Getting Started
+Personalized AI Christmas video messages for kids. Built with Next.js, Tailwind CSS, and Waffo Pancake payments.
 
-First, run the development server:
+## Features
+
+- 🎄 Beautiful Christmas-themed landing page
+- 💳 Waffo Pancake payment integration
+- 📱 Mobile-first responsive design
+- 🗄️ SQLite database for order storage
+- 🔒 Admin dashboard to view orders
+- 🎬 Mock checkout for development/testing
+
+## Pricing
+
+- Base video: $19 USD
+- Santa phone call: +$5 USD
+- Second child in same video: +$8 USD
+
+## Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Edit `.env.local` and add your Waffo Pancake credentials:
+   - `WAFFO_MERCHANT_ID` - Your merchant ID
+   - `WAFFO_PRIVATE_KEY` - Your private key
+   - `WAFFO_STORE_SLUG` - Your store slug
+
+3. **Run development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open in browser:**
+   - Main site: http://localhost:3000
+   - Admin dashboard: http://localhost:3000/admin
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push to GitHub
+2. Import project in Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy!
+
+### Manual Deployment
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+├── api/
+│   └── checkout/route.ts    # Checkout API endpoint
+├── admin/page.tsx           # Admin dashboard
+├── checkout/mock/page.tsx   # Mock payment page
+├── success/page.tsx         # Order success page
+├── page.tsx                 # Landing page
+└── layout.tsx               # Root layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+lib/
+├── db.ts                    # SQLite database
+└── waffo.ts                 # Waffo Pancake client
+```
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example` for all available options:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Waffo Pancake:** Payment processing
+- **ElevenLabs:** (Optional) Voice generation
+- **Resend:** (Optional) Email delivery
+- **Database:** SQLite path configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Development
 
-## Deploy on Vercel
+Without Waffo credentials, the site uses **mock checkout** mode:
+- Orders are saved to SQLite database
+- Mock payment page simulates successful payment
+- Success page confirms order
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This lets you test the full flow without real payments.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## TODO
+
+- [ ] Complete Waffo Pancake integration
+- [ ] Add video generation pipeline (ElevenLabs + ffmpeg)
+- [ ] Email delivery (Resend)
+- [ ] Santa video assets
+- [ ] Admin authentication
+- [ ] Production database (PostgreSQL/Supabase)
+
+## License
+
+MIT
