@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
 
       if (orderId) {
         // Update order status to paid
-        updateOrderStatus(orderId, "paid");
+        await updateOrderStatus(orderId, "paid");
 
         // TODO: Trigger video generation here
         // For now, just mark as paid so admin can manually process
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
       const orderId = event.data?.orderMerchantExternalId || event.data?.orderId;
 
       if (orderId) {
-        updateOrderStatus(orderId, "failed");
+        await updateOrderStatus(orderId, "failed");
         console.log(`Order ${orderId} marked as failed`);
       }
     }

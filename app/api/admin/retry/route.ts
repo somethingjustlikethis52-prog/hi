@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing orderId" }, { status: 400 });
     }
 
-    const order = getOrder(orderId);
+    const order = await getOrder(orderId);
 
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -20,13 +20,12 @@ export async function POST(request: NextRequest) {
     const newRetryCount = order.retry_count + 1;
 
     // Update status to generating
-    updateOrderStatus(orderId, "generating");
+    await updateOrderStatus(orderId, "generating");
 
     // TODO: Trigger video generation here
     // For now, just update the retry count
-    const db = require("@/lib/db").getDb();
-    db.prepare("UPDATE orders SET retry_count = ?, updated_at = datetime('now') WHERE id = ?")
-      .run(newRetryCount, orderId);
+    const db = await (await import("@/lib/db")).getDb();
+    await db`UPDATE orders SET retry_count = ${newRetryCount}, updated_at = CURRENT_TIMESTAMP WHERE id = ${orderId}`;
 
     return NextResponse.json({
       success: true,

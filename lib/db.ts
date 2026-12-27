@@ -1,49 +1,19 @@
-import Database from "better-sqlite3";
-import path from "path";
-import fs from "fs";
+import { neon } from '@neondatabase/serverless';
 
-const DB_PATH = process.env.DATABASE_URL || path.join(process.cwd(), "data", "orders.db");
+// Initialize Neon client
+let sql: any = null;
 
-let db: Database.Database | null = null;
-
-export function getDb() {
-  if (!db) {
-    // Ensure data directory exists
-    const dataDir = path.dirname(DB_PATH);
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true });
+function getSql() {
+  if (!sql) {
+    const connectionString = process.env.DATABASE_URL;
+    if (!connectionString) {
+      throw new Error(
+        'DATABASE_URL not configured. Please set DATABASE_URL in environment variables.'
+      );
     }
-
-    db = new Database(DB_PATH);
-
-    // Create orders table if it doesn't exist
-    db.exec(`
-      CREATE TABLE IF NOT EXISTS orders (
-        id TEXT PRIMARY KEY,
-        child_name TEXT NOT NULL,
-        child_age INTEGER NOT NULL,
-        achievement TEXT NOT NULL,
-        pet_or_wish TEXT,
-        email TEXT NOT NULL,
-        add_call INTEGER DEFAULT 0,
-        add_second_child INTEGER DEFAULT 0,
-        second_child_name TEXT,
-        second_child_age INTEGER,
-        total_amount REAL NOT NULL,
-        currency TEXT DEFAULT 'USD',
-        payment_status TEXT DEFAULT 'pending',
-        waffo_order_id TEXT,
-        checkout_session_id TEXT,
-        video_url TEXT,
-        video_expires_at TEXT,
-        delivered_at TEXT,
-        retry_count INTEGER DEFAULT 0,
-        created_at TEXT DEFAULT (datetime('now')),
-        updated_at TEXT DEFAULT (datetime('now'))
-      )
-    `);
+    sql = neon(connectionString);
   }
-  return db;
+  return sql;
 }
 
 export interface Order {
@@ -59,7 +29,7 @@ export interface Order {
   second_child_age?: number;
   total_amount: number;
   currency: string;
-  payment_status: "pending" | "paid" | "generating" | "delivered" | "failed";
+  payment_status: 'pending' | 'paid' | 'generating' | 'delivered' | 'failed';
   waffo_order_id?: string;
   checkout_session_id?: string;
   video_url?: string;
@@ -70,79 +40,136 @@ export interface Order {
   updated_at: string;
 }
 
-export function createOrder(order: Order) {
-  const db = getDb();
-  const stmt = db.prepare(`
+export async function initializeDatabase() {
+  const sql = getSql();
+
+  // Create orders table if it doesn't exist
+  await sql`
+    CREATE TABLE IF NOT EXISTS orders (
+      id TEXT PRIMARY KEY,
+      child_name TEXT NOT NULL,
+      child_age INTEGER NOT NULL,
+      achievement TEXT NOT NULL,
+      pet_or_wish TEXT,
+      email TEXT NOT NULL,
+      add_call BOOLEAN DEFAULT FALSE,
+      add_second_child BOOLEAN DEFAULT FALSE,
+      second_child_name TEXT,
+      second_child_age INTEGER,
+      total_amount DECIMAL(10, 2) NOT NULL,
+      currency TEXT DEFAULT 'USD',
+      payment_status TEXT DEFAULT 'pending',
+      waffo_order_id TEXT,
+      checkout_session_id TEXT,
+      video_url TEXT,
+      video_expires_at TEXT,
+      delivered_at TEXT,
+      retry_count INTEGER DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `;
+}
+
+export async function createOrder(order: Order): Promise<void> {
+  const sql = getSql();
+
+  await sql`
     INSERT INTO orders (
       id, child_name, child_age, achievement, pet_or_wish, email,
       add_call, add_second_child, second_child_name, second_child_age,
-      total_amount, currency, payment_status, waffo_order_id, checkout_session_id
+      total_amount, currency, payment_status, waffo_order_id, checkout_session_id,
+      created_at, updated_at
     ) VALUES (
-      @id, @child_name, @child_age, @achievement, @pet_or_wish, @email,
-      @add_call, @add_second_child, @second_child_name, @second_child_age,
-      @total_amount, @currency, @payment_status, @waffo_order_id, @checkout_session_id
+      ${order.id},
+      ${order.child_name},
+      ${order.child_age},
+      ${order.achievement},
+      ${order.pet_or_wish || null},
+      ${order.email},
+      ${order.add_call},
+      ${order.add_second_child},
+      ${order.second_child_name || null},
+      ${order.second_child_age || null},
+      ${order.total_amount},
+      ${order.currency},
+      ${order.payment_status},
+      ${order.waffo_order_id || null},
+      ${order.checkout_session_id || null},
+      ${order.created_at || new Date().toISOString()},
+      ${order.updated_at || new Date().toISOString()}
     )
-  `);
-
-  stmt.run({
-    id: order.id,
-    child_name: order.child_name,
-    child_age: order.child_age,
-    achievement: order.achievement,
-    pet_or_wish: order.pet_or_wish || null,
-    email: order.email,
-    add_call: order.add_call ? 1 : 0,
-    add_second_child: order.add_second_child ? 1 : 0,
-    second_child_name: order.second_child_name || null,
-    second_child_age: order.second_child_age || null,
-    total_amount: order.total_amount,
-    currency: order.currency,
-    payment_status: order.payment_status,
-    waffo_order_id: order.waffo_order_id || null,
-    checkout_session_id: order.checkout_session_id || null,
-  });
+  `;
 }
 
-export function getOrder(id: string): Order | null {
-  const db = getDb();
-  const row = db.prepare("SELECT * FROM orders WHERE id = ?").get(id) as any;
-  if (!row) return null;
+export async function getOrder(id: string): Promise<Order | null> {
+  const sql = getSql();
+  const result = await sql`SELECT * FROM orders WHERE id = ${id}`;
+  const rows = result as any[];
 
+  if (rows.length === 0) return null;
+
+  const row = rows[0];
   return {
     ...row,
-    add_call: row.add_call === 1,
-    add_second_child: row.add_second_child === 1,
+    add_call: Boolean(row.add_call),
+    add_second_child: Boolean(row.add_second_child),
+    total_amount: Number(row.total_amount),
+    child_age: Number(row.child_age),
+    second_child_age: row.second_child_age ? Number(row.second_child_age) : undefined,
+    retry_count: Number(row.retry_count),
   };
 }
 
-export function updateOrderStatus(id: string, status: Order["payment_status"], updates?: Partial<Order>) {
-  const db = getDb();
-  const fields = ["payment_status = @status", "updated_at = datetime('now')"];
-  const params: any = { status, id };
+export async function updateOrderStatus(
+  id: string,
+  status: Order['payment_status'],
+  updates?: Partial<Order>
+): Promise<void> {
+  const sql = getSql();
+
+  const updateFields: string[] = ['payment_status = $2', 'updated_at = CURRENT_TIMESTAMP'];
+  const params: any[] = [id, status];
+  let paramIndex = 3;
 
   if (updates?.waffo_order_id) {
-    fields.push("waffo_order_id = @waffo_order_id");
-    params.waffo_order_id = updates.waffo_order_id;
+    updateFields.push(`waffo_order_id = $${paramIndex}`);
+    params.push(updates.waffo_order_id);
+    paramIndex++;
   }
   if (updates?.checkout_session_id) {
-    fields.push("checkout_session_id = @checkout_session_id");
-    params.checkout_session_id = updates.checkout_session_id;
+    updateFields.push(`checkout_session_id = $${paramIndex}`);
+    params.push(updates.checkout_session_id);
+    paramIndex++;
   }
   if (updates?.video_url) {
-    fields.push("video_url = @video_url");
-    params.video_url = updates.video_url;
+    updateFields.push(`video_url = $${paramIndex}`);
+    params.push(updates.video_url);
+    paramIndex++;
   }
 
-  db.prepare(`UPDATE orders SET ${fields.join(", ")} WHERE id = @id`).run(params);
+  const query = `UPDATE orders SET ${updateFields.join(', ')} WHERE id = $1`;
+  await sql.query(query, params);
 }
 
-export function getAllOrders(): Order[] {
-  const db = getDb();
-  const rows = db.prepare("SELECT * FROM orders ORDER BY created_at DESC").all() as any[];
+export async function getAllOrders(): Promise<Order[]> {
+  const sql = getSql();
+  const result = await sql`SELECT * FROM orders ORDER BY created_at DESC`;
+  const rows = result as any[];
 
-  return rows.map(row => ({
+  return rows.map((row: any) => ({
     ...row,
-    add_call: row.add_call === 1,
-    add_second_child: row.add_second_child === 1,
+    add_call: Boolean(row.add_call),
+    add_second_child: Boolean(row.add_second_child),
+    total_amount: Number(row.total_amount),
+    child_age: Number(row.child_age),
+    second_child_age: row.second_child_age ? Number(row.second_child_age) : undefined,
+    retry_count: Number(row.retry_count),
   }));
+}
+
+export async function getDb() {
+  // Initialize database on first call
+  await initializeDatabase();
+  return getSql();
 }

@@ -13,6 +13,7 @@ export default function AUPPage() {
             </p>
             <ul className="list-disc pl-6 text-gray-700 mt-2 space-y-2">
               <li><strong>Sexual/NSFW</strong> - Pornographic, sexually explicit, or suggestive content involving minors</li>
+              <li><strong>Non-Consensual Intimate Imagery (NCII)</strong> - Any intimate or sexual content created without the explicit consent of all individuals depicted, including deepfake intimate imagery</li>
               <li><strong>Violence/Gore</strong> - Graphic violence, self-harm, or harm to children</li>
               <li><strong>Hate Speech</strong> - Content promoting hatred, discrimination, or harassment based on race, religion, gender, sexuality, or disability</li>
               <li><strong>Child Safety Violations</strong> - Any content that exploits, endangers, or sexualizes children (CSAM)</li>

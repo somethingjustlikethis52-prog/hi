@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createOrder, getDb, updateOrderStatus } from "@/lib/db";
 import { getWaffoClient, isWaffoConfigured } from "@/lib/waffo";
+import { validateOrderContent } from "@/lib/prompt-screening";
 import { randomUUID } from "crypto";
 
 export async function POST(request: NextRequest) {
   try {
     // Initialize database
-    getDb();
+    const db = await getDb();
 
     // Check if orders are paused
     if (process.env.ORDERS_PAUSED === "true") {
@@ -19,10 +20,10 @@ export async function POST(request: NextRequest) {
     // Check daily order limit
     const maxOrders = parseInt(process.env.MAX_ORDERS_PER_DAY || "10");
     const today = new Date().toISOString().split("T")[0];
-    const db = getDb();
-    const todayOrders = db.prepare(
-      "SELECT COUNT(*) as count FROM orders WHERE DATE(created_at) = ?"
-    ).get(today) as any;
+    const todayOrdersResult = await db`
+      SELECT COUNT(*) as count FROM orders WHERE DATE(created_at) = ${today}
+    ` as any[];
+    const todayOrders = { count: Number(todayOrdersResult[0].count) };
 
     if (todayOrders.count >= maxOrders) {
       return NextResponse.json(
@@ -53,6 +54,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Screen user content for safety before processing
+    const contentValidation = await validateOrderContent({
+      childName,
+      achievement,
+      petOrWish: petOrWish || undefined,
+      secondChildName: secondChildName || undefined,
+    });
+
+    if (!contentValidation.valid) {
+      return NextResponse.json(
+        { error: contentValidation.message || "Content screening failed" },
+        { status: 400 }
+      );
+    }
+
     // Calculate total
     const basePrice = 19;
     const callPrice = 5;
@@ -65,7 +81,7 @@ export async function POST(request: NextRequest) {
 
     // Save order to database
     const now = new Date().toISOString();
-    createOrder({
+    await createOrder({
       id: orderId,
       child_name: childName,
       child_age: parseInt(childAge),
@@ -122,7 +138,7 @@ export async function POST(request: NextRequest) {
     );
 
     // Update order with Waffo session info
-    updateOrderStatus(orderId, "pending", {
+    await updateOrderStatus(orderId, "pending", {
       checkout_session_id: session.sessionId,
     });
 
