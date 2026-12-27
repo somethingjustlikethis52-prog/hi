@@ -23,8 +23,12 @@ function SuccessContent() {
 
         <div className="space-y-3 text-left text-sm text-gray-600 mb-6">
           <p>✓ Your order has been received</p>
-          <p>✓ Santa is recording the video now</p>
-          <p>✓ You will receive an email with the video within minutes</p>
+          <p>✓ Payment confirmed</p>
+          <p>✓ Santa is preparing the personalized video</p>
+          <p className="font-bold text-green-700">📧 You will receive an email with the video within 24 hours</p>
+          <p className="text-xs text-gray-500 mt-4">
+            Download link expires in 30 days. Check spam folder if you don&apos;t see the email.
+          </p>
         </div>
 
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-gray-700">

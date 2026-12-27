@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function Home() {
   const [childName, setChildName] = useState("");
@@ -21,9 +22,23 @@ export default function Home() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (submitted) {
+      setError("Order already submitted. Please wait for redirect.");
+      return;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -50,6 +65,7 @@ export default function Home() {
         throw new Error(data.error || "Failed to create order");
       }
 
+      setSubmitted(true);
       // Redirect to checkout
       window.location.href = data.checkoutUrl;
     } catch (err) {
@@ -60,10 +76,28 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-50 to-cream-50">
+      {/* Navigation Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link href="/" className="flex items-center space-x-2">
+            <img src="/logo.svg" alt="AI Santa Videos" className="w-8 h-8" />
+            <span className="font-bold text-red-800 text-lg">AI Santa Videos</span>
+          </Link>
+          <div className="hidden md:flex items-center space-x-6 text-sm font-medium">
+            <Link href="/pricing" className="text-gray-700 hover:text-red-600">Pricing</Link>
+            <Link href="/about" className="text-gray-700 hover:text-red-600">About</Link>
+            <Link href="/contact" className="text-gray-700 hover:text-red-600">Contact</Link>
+            <a href="#order" className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full transition-colors">
+              Order Now
+            </a>
+          </div>
+        </nav>
+      </header>
+
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 text-center">
         <div className="mb-8">
-          <div className="text-6xl mb-4">🎅</div>
+          <img src="/logo.svg" alt="AI Santa Videos" className="w-32 h-32 mx-auto mb-4" />
           <h1 className="text-4xl md:text-5xl font-bold text-red-800 mb-4">
             Santa Calls Your Child by Name
           </h1>
@@ -72,12 +106,12 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Demo Video Placeholder */}
-        <div className="max-w-2xl mx-auto mb-12 bg-red-100 rounded-2xl aspect-video flex items-center justify-center border-4 border-red-200">
-          <div className="text-center">
-            <div className="text-6xl mb-2">▶️</div>
-            <p className="text-gray-600">Sample Video</p>
-          </div>
+        {/* Demo Video */}
+        <div className="max-w-2xl mx-auto mb-12 bg-red-100 rounded-2xl overflow-hidden border-4 border-red-200">
+          <video controls className="w-full aspect-video">
+            <source src="/sample-video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
         </div>
 
         <a
@@ -285,7 +319,7 @@ export default function Home() {
           <div className="space-y-4">
             <div className="border-b pb-4">
               <h3 className="font-bold text-lg mb-2">How long until I receive the video?</h3>
-              <p className="text-gray-600">Within minutes after payment confirmation.</p>
+              <p className="text-gray-600">Within 24 hours after payment confirmation. We&apos;ll email you a download link as soon as your personalized video is ready.</p>
             </div>
             <div className="border-b pb-4">
               <h3 className="font-bold text-lg mb-2">Do I need to upload a photo?</h3>
@@ -303,13 +337,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-red-800 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm">© 2026 AI Santa Videos. All rights reserved.</p>
-          <p className="text-xs mt-2 text-red-200">Merry Christmas! 🎄</p>
-        </div>
-      </footer>
     </div>
   );
 }

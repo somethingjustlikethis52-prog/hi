@@ -35,6 +35,9 @@ export function getDb() {
         waffo_order_id TEXT,
         checkout_session_id TEXT,
         video_url TEXT,
+        video_expires_at TEXT,
+        delivered_at TEXT,
+        retry_count INTEGER DEFAULT 0,
         created_at TEXT DEFAULT (datetime('now')),
         updated_at TEXT DEFAULT (datetime('now'))
       )
@@ -60,6 +63,9 @@ export interface Order {
   waffo_order_id?: string;
   checkout_session_id?: string;
   video_url?: string;
+  video_expires_at?: string;
+  delivered_at?: string;
+  retry_count: number;
   created_at: string;
   updated_at: string;
 }

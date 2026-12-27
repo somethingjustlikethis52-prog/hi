@@ -1,7 +1,90 @@
-import { getAllOrders } from "@/lib/db";
+"use client";
+
+import { useState, useEffect } from "react";
+
+interface Order {
+  id: string;
+  child_name: string;
+  child_age: number;
+  email: string;
+  total_amount: number;
+  currency: string;
+  payment_status: string;
+  add_call: number;
+  add_second_child: number;
+  second_child_name: string;
+  created_at: string;
+}
 
 export default function AdminPage() {
-  const orders = getAllOrders();
+  const [authenticated, setAuthenticated] = useState(false);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await fetch("/api/admin/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+
+    if (res.ok) {
+      setAuthenticated(true);
+      setError("");
+    } else {
+      setError("Invalid password");
+      setPassword("");
+    }
+  };
+
+  useEffect(() => {
+    if (authenticated) {
+      setLoading(true);
+      fetch("/api/admin/orders")
+        .then(res => res.json())
+        .then(data => {
+          setOrders(data.orders || []);
+          setLoading(false);
+        })
+        .catch(err => {
+          console.error("Failed to fetch orders:", err);
+          setLoading(false);
+        });
+    }
+  }, [authenticated]);
+
+  if (!authenticated) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+        <form onSubmit={handleLogin} className="bg-white p-8 rounded-lg shadow-md max-w-md w-full">
+          <h1 className="text-2xl font-bold text-gray-800 mb-6">Admin Login</h1>
+          {error && <p className="text-red-600 mb-4">{error}</p>}
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter admin password"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-red-500"
+            autoFocus
+          />
+          <button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">
+            Login
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <p className="text-gray-600">Loading orders...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
@@ -38,6 +121,9 @@ export default function AdminPage() {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Created
                   </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
@@ -73,6 +159,31 @@ export default function AdminPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {new Date(order.created_at).toLocaleString()}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                      {order.payment_status === "paid" && (
+                        <button
+                          onClick={async () => {
+                            const res = await fetch("/api/admin/retry", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ orderId: order.id }),
+                            });
+                            if (res.ok) {
+                              alert(`Retry triggered for ${order.id}`);
+                              window.location.reload();
+                            } else {
+                              alert("Retry failed");
+                            }
+                          }}
+                          className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs"
+                        >
+                          Generate Video
+                        </button>
+                      )}
+                      {order.payment_status === "failed" && (
+                        <span className="text-red-600 text-xs">Failed</span>
+                      )}
                     </td>
                   </tr>
                 ))}

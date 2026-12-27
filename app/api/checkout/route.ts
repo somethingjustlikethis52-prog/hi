@@ -8,6 +8,29 @@ export async function POST(request: NextRequest) {
     // Initialize database
     getDb();
 
+    // Check if orders are paused
+    if (process.env.ORDERS_PAUSED === "true") {
+      return NextResponse.json(
+        { error: "Orders are temporarily paused. Please try again later." },
+        { status: 429 }
+      );
+    }
+
+    // Check daily order limit
+    const maxOrders = parseInt(process.env.MAX_ORDERS_PER_DAY || "10");
+    const today = new Date().toISOString().split("T")[0];
+    const db = getDb();
+    const todayOrders = db.prepare(
+      "SELECT COUNT(*) as count FROM orders WHERE DATE(created_at) = ?"
+    ).get(today) as any;
+
+    if (todayOrders.count >= maxOrders) {
+      return NextResponse.json(
+        { error: `Daily order limit reached (${maxOrders}). Please try again tomorrow.` },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
 
     // Validate required fields
@@ -41,20 +64,24 @@ export async function POST(request: NextRequest) {
     const orderId = `ORD_${randomUUID().slice(0, 16)}`;
 
     // Save order to database
+    const now = new Date().toISOString();
     createOrder({
       id: orderId,
       child_name: childName,
       child_age: parseInt(childAge),
       achievement,
-      pet_or_wish: petOrWish || null,
+      pet_or_wish: petOrWish || undefined,
       email,
       add_call: !!addCall,
       add_second_child: !!addSecondChild,
-      second_child_name: secondChildName || null,
-      second_child_age: secondChildAge ? parseInt(secondChildAge) : null,
+      second_child_name: secondChildName || undefined,
+      second_child_age: secondChildAge ? parseInt(secondChildAge) : undefined,
       total_amount: total,
       currency: "USD",
       payment_status: "pending",
+      retry_count: 0,
+      created_at: now,
+      updated_at: now,
     });
 
     // Check if Waffo is configured
