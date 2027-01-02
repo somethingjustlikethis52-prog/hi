@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Birthday Video</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .video-container {
+            width: 640px;
+            height: 360px;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear infinite;
+        }
+
+        .confetti:nth-child(1) { left: 10%; background: #fbbf24; animation-duration: 3s; animation-delay: 0s; }
+        .confetti:nth-child(2) { left: 20%; background: #f472b6; animation-duration: 4s; animation-delay: 0.5s; }
+        .confetti:nth-child(3) { left: 30%; background: #60a5fa; animation-duration: 3.5s; animation-delay: 1s; }
+        .confetti:nth-child(4) { left: 40%; background: #34d399; animation-duration: 4.5s; animation-delay: 0.3s; }
+        .confetti:nth-child(5) { left: 50%; background: #fbbf24; animation-duration: 3s; animation-delay: 1.5s; }
+        .confetti:nth-child(6) { left: 60%; background: #f472b6; animation-duration: 4s; animation-delay: 0.8s; }
+        .confetti:nth-child(7) { left: 70%; background: #60a5fa; animation-duration: 3.5s; animation-delay: 0.2s; }
+        .confetti:nth-child(8) { left: 80%; background: #34d399; animation-duration: 4.5s; animation-delay: 1.2s; }
+        .confetti:nth-child(9) { left: 90%; background: #fbbf24; animation-duration: 3s; animation-delay: 0.6s; }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(400px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 24px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .sparkle:nth-child(10) { top: 20%; left: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(11) { top: 30%; right: 20%; animation-delay: 0.5s; }
+        .sparkle:nth-child(12) { bottom: 30%; left: 20%; animation-delay: 1s; }
+        .sparkle:nth-child(13) { bottom: 20%; right: 15%; animation-delay: 1.5s; }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Birthday Cake */
+        .cake-container {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .cake {
+            font-size: 80px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Candles */
+        .candles {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: -10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .candle {
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(to bottom, #fbbf24, #f59e0b);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 18px;
+            background: radial-gradient(ellipse at center, #fbbf24 0%, #f97316 70%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 1; }
+            100% { transform: translateX(-50%) scale(0.9); opacity: 0.8; }
+        }
+
+        /* Text */
+        .message {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .happy-birthday {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3); }
+            100% { text-shadow: 3px 3px 20px rgba(251, 191, 36, 0.8); }
+        }
+
+        .name {
+            font-size: 36px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #fbbf24;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .age {
+            font-size: 24px;
+            margin-top: 5px;
+            color: white;
+        }
+
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .balloon:nth-child(14) { top: 60%; left: 5%; background: #f472b6; animation-delay: 0s; }
+        .balloon:nth-child(15) { top: 50%; right: 5%; background: #60a5fa; animation-delay: 1s; }
+        .balloon:nth-child(16) { top: 70%; left: 10%; background: #34d399; animation-delay: 2s; }
+        .balloon:nth-child(17) { top: 55%; right: 10%; background: #fbbf24; animation-delay: 0.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        .star:nth-child(18) { top: 10%; left: 10%; animation-delay: 0s; }
+        .star:nth-child(19) { top: 15%; right: 10%; animation-delay: 0.3s; }
+        .star:nth-child(20) { bottom: 10%; left: 15%; animation-delay: 0.6s; }
+        .star:nth-child(21) { bottom: 15%; right: 15%; animation-delay: 0.9s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Sample label */
+        .sample-label {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 20;
+        }
+
+        /* Rainbow border animation */
+        .video-container::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #f472b6, #fbbf24, #60a5fa, #34d399, #f472b6);
+            background-size: 400% 400%;
+            border-radius: 23px;
+            z-index: -1;
+            animation: rainbow 3s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <!-- Confetti -->
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+
+        <!-- Sparkles -->
+        <div class="sparkle">✨</div>
+        <div class="sparkle">✨</div>
+        <div class="sparkle">✨</div>
+        <div class="sparkle">✨</div>
+
+        <!-- Balloons -->
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+
+        <!-- Stars -->
+        <div class="star">⭐</div>
+        <div class="star">⭐</div>
+        <div class="star">⭐</div>
+        <div class="star">⭐</div>
+
+        <!-- Message -->
+        <div class="message">
+            <div class="happy-birthday">🎉 Happy Birthday! 🎉</div>
+            <div class="name">Emma!</div>
+            <div class="age">You're turning 5 today!</div>
+        </div>
+
+        <!-- Cake -->
+        <div class="cake-container">
+            <div class="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+            <div class="cake">🎂</div>
+        </div>
+
+        <!-- Sample label -->
+        <div class="sample-label">Sample Video</div>
+    </div>
+
+    <script>
+        // Animate the name text with a typewriter effect
+        const nameElement = document.querySelector('.name');
+        const names = ['Emma!', 'Liam!', 'Sophia!', 'Oliver!', 'Ava!'];
+        let nameIndex = 0;
+
+        setInterval(() => {
+            nameIndex = (nameIndex + 1) % names.length;
+            nameElement.textContent = names[nameIndex];
+        }, 3000);
+
+        // Animate age
+        const ageElement = document.querySelector('.age');
+        const ages = ["You're turning 5 today!", "You're turning 7 today!", "You're turning 10 today!"];
+        let ageIndex = 0;
+
+        setInterval(() => {
+            ageIndex = (ageIndex + 1) % ages.length;
+            ageElement.textContent = ages[ageIndex];
+        }, 4000);
+    </script>
+</body>
+</html>

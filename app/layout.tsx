@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     apple: "/logo.svg",
   },
   other: {
-    "waffo-verify": "38c5c61730f9e7e4913ade116a8bfc23",
+    "waffo-verify": "b69f880311aa49f24574e3d4986b5df7",
   },
 };
 
