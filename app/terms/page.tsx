@@ -2,14 +2,14 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen bg-white py-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-red-800 mb-8">Terms of Service</h1>
-        <p className="text-sm text-gray-500 mb-8">Last updated: December 14, 2026</p>
+        <h1 className="text-4xl font-bold text-purple-800 mb-8">Terms of Service</h1>
+        <p className="text-sm text-gray-500 mb-8">Last updated: January 2, 2027</p>
 
         <div className="prose prose-lg max-w-none space-y-8">
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">1. Service Description</h2>
             <p className="text-gray-700">
-              AI Santa Videos (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) provides personalized AI-generated Christmas video messages featuring Santa Claus. Customers provide information about their child (name, age, achievements), and we generate a personalized video message from Santa delivered via email.
+              Magic Birthday Videos (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) provides personalized AI-generated birthday video messages. Customers provide information about the birthday child (name, age, special details), and we generate a personalized video message delivered via email.
             </p>
           </section>
 
@@ -23,7 +23,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">3. Pricing &amp; Refunds</h2>
             <p className="text-gray-700">
-              <strong>Base price:</strong> $19 USD per video. Add-ons available (phone call +$5, second child +$8).
+              <strong>Base price:</strong> $19 USD per video. Add-ons available (birthday song +$5, sibling/friend +$8).
             </p>
             <p className="text-gray-700 mt-2">
               <strong>Refund Policy:</strong> We offer free redo or full refund if:
@@ -41,12 +41,8 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">4. AI-Generated Content &amp; IP</h2>
             <p className="text-gray-700">
-              All videos are generated using specific AI models:
+              All videos are generated using AI technology.
             </p>
-            <ul className="list-disc pl-6 text-gray-700 mt-2">
-              <li><strong>Video Generation:</strong> Runway Gen-3 Alpha (primary), Kling 1.6, Luma Dream Machine (alternatives)</li>
-              <li><strong>Voice Synthesis:</strong> ElevenLabs Multilingual v2.5</li>
-            </ul>
             <p className="text-gray-700 mt-2">
               You retain ownership of the information you provide. We grant you a personal, non-transferable license to use the generated video for personal, non-commercial purposes.
             </p>
@@ -81,7 +77,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">8. Contact</h2>
             <p className="text-gray-700">
-              For questions or disputes, email us at: <a href="mailto:maviskwan714@gmail.com" className="text-red-600 hover:underline">maviskwan714@gmail.com</a>
+              For questions or disputes, email us at: <a href="mailto:maviskwan714@gmail.com" className="text-purple-600 hover:underline">maviskwan714@gmail.com</a>
             </p>
           </section>
         </div>

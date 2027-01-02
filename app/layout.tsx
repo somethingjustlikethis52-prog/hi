@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Santa Videos — Personalized Christmas Messages for Kids",
-  description: "Santa calls your child by name! Personalized AI Christmas video messages delivered in minutes.",
+  title: "Magic Birthday Videos — Personalized AI Birthday Messages for Kids",
+  description: "Make their birthday magical! Personalized AI birthday videos with their name, age, and wishes - delivered in hours.",
   icons: {
     icon: "/logo.svg",
     apple: "/logo.svg",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 function Footer() {
   return (
-    <footer className="bg-red-800 text-white py-8 mt-auto">
+    <footer className="bg-purple-800 text-white py-8 mt-auto">
       <div className="container mx-auto px-4">
         <div className="flex flex-wrap justify-center gap-6 mb-4 text-sm">
           <Link href="/" className="hover:underline">Home</Link>
@@ -45,8 +45,8 @@ function Footer() {
             📧 maviskwan714@gmail.com
           </a>
         </div>
-        <p className="text-center text-sm">© 2026 AI Santa Videos. All rights reserved.</p>
-        <p className="text-center text-xs mt-2 text-red-200">Merry Christmas! 🎄</p>
+        <p className="text-center text-sm">© 2026 Magic Birthday Videos. All rights reserved.</p>
+        <p className="text-center text-xs mt-2 text-purple-200">Making birthdays magical! 🎂✨</p>
       </div>
     </footer>
   );

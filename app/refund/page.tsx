@@ -4,14 +4,14 @@ export default function RefundPage() {
   return (
     <div className="min-h-screen bg-white py-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-red-800 mb-8">Refund Policy</h1>
-        <p className="text-sm text-gray-500 mb-8">Last updated: December 27, 2026</p>
+        <h1 className="text-4xl font-bold text-purple-800 mb-8">Refund Policy</h1>
+        <p className="text-sm text-gray-500 mb-8">Last updated: January 2, 2027</p>
 
         <div className="prose prose-lg max-w-none space-y-8">
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Our Commitment</h2>
             <p className="text-gray-700">
-              At AI Santa Videos, we want every family to have a magical Christmas experience. We stand behind the quality of our personalized videos and offer a fair refund policy to ensure your satisfaction.
+              At Magic Birthday Videos, we want every birthday to be magical. We stand behind the quality of our personalized videos and offer a fair refund policy to ensure your satisfaction.
             </p>
           </section>
 
@@ -35,7 +35,7 @@ export default function RefundPage() {
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Refund Process</h2>
             <ol className="list-decimal pl-6 text-gray-700 mt-2 space-y-2">
               <li>
-                Email us at <a href="mailto:maviskwan714@gmail.com" className="text-red-600 hover:underline">maviskwan714@gmail.com</a> with your order details
+                Email us at <a href="mailto:maviskwan714@gmail.com" className="text-purple-600 hover:underline">maviskwan714@gmail.com</a> with your order details
               </li>
               <li>
                 Describe the issue you experienced
@@ -73,21 +73,21 @@ export default function RefundPage() {
               For refund requests or questions about our policy, please contact us:
             </p>
             <ul className="list-none pl-6 text-gray-700 mt-2 space-y-2">
-              <li><strong>Email:</strong> <a href="mailto:maviskwan714@gmail.com" className="text-red-600 hover:underline">maviskwan714@gmail.com</a></li>
+              <li><strong>Email:</strong> <a href="mailto:maviskwan714@gmail.com" className="text-purple-600 hover:underline">maviskwan714@gmail.com</a></li>
               <li><strong>Response Time:</strong> Within 24 hours</li>
             </ul>
           </section>
 
-          <section className="bg-red-50 border border-red-200 rounded-lg p-6 mt-8">
-            <h3 className="text-lg font-bold text-red-800 mb-2">Need Help?</h3>
+          <section className="bg-purple-50 border border-purple-200 rounded-lg p-6 mt-8">
+            <h3 className="text-lg font-bold text-purple-800 mb-2">Need Help?</h3>
             <p className="text-gray-700">
-              We're here to help make this Christmas special for your family. If you have any concerns, don't hesitate to reach out. We'll work with you to find the best solution.
+              We&apos;re here to help make every birthday special. If you have any concerns, don&apos;t hesitate to reach out. We&apos;ll work with you to find the best solution.
             </p>
           </section>
         </div>
 
         <div className="mt-12 text-center">
-          <Link href="/" className="text-red-600 hover:underline font-medium">
+          <Link href="/" className="text-purple-600 hover:underline font-medium">
             ← Back to Home
           </Link>
         </div>

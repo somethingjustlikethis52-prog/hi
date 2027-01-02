@@ -2,8 +2,8 @@ export default function AUPPage() {
   return (
     <div className="min-h-screen bg-white py-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-red-800 mb-8">AI-Generated Content Policy</h1>
-        <p className="text-sm text-gray-500 mb-8">Last updated: December 14, 2026</p>
+        <h1 className="text-4xl font-bold text-purple-800 mb-8">AI-Generated Content Policy</h1>
+        <p className="text-sm text-gray-500 mb-8">Last updated: January 2, 2027</p>
 
         <div className="prose prose-lg max-w-none space-y-8">
           <section>
@@ -40,7 +40,7 @@ export default function AUPPage() {
             <p className="text-gray-700">
               To report content that violates this policy, email:
             </p>
-            <p className="text-red-600 mt-2">
+            <p className="text-purple-600 mt-2">
               <a href="mailto:maviskwan714@gmail.com" className="hover:underline">maviskwan714@gmail.com</a>
             </p>
             <p className="text-gray-700 mt-2">

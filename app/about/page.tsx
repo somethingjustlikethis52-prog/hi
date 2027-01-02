@@ -2,60 +2,63 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white py-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-red-800 mb-8">About Our AI Models</h1>
-        <p className="text-sm text-gray-500 mb-8">Last updated: December 14, 2026</p>
+        <h1 className="text-4xl font-bold text-purple-800 mb-8">About Magic Birthday Videos</h1>
+        <p className="text-sm text-gray-500 mb-8">Last updated: January 2, 2027</p>
 
         <div className="prose prose-lg max-w-none space-y-8">
           <section>
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">AI Models We Use</h2>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Our Story</h2>
             <p className="text-gray-700 mb-4">
-              Our personalized Santa videos are generated using these specific AI models:
+              Magic Birthday Videos brings joy to children&apos;s special days with personalized AI-generated birthday messages. We combine cutting-edge AI technology with heartfelt storytelling to create unique videos that make every birthday unforgettable.
             </p>
-            <ul className="list-disc pl-6 text-gray-700 space-y-3">
-              <li>
-                <strong>Video Generation:</strong> <em>Runway Gen-3 Alpha</em> - Primary model for Santa video synthesis
-              </li>
-              <li>
-                <strong>Alternative Video Models:</strong> <em>Kling 1.6</em> (by Kuaishou), <em>Luma Dream Machine</em>
-              </li>
-              <li>
-                <strong>Voice Synthesis:</strong> <em>ElevenLabs Multilingual v2.5</em> - High-quality AI voice for Santa&apos;s message
-              </li>
-              <li>
-                <strong>Video Composition:</strong> <em>FFmpeg 6.0</em> - Audio mixing and final video encoding
-              </li>
-              <li>
-                <strong>Payment Processing:</strong> <em>Waffo Pancake</em> - PCI-compliant payment gateway (not AI)
-              </li>
-            </ul>
-            <p className="text-gray-700 mt-4">
-              All models are from mainstream AI providers. Videos are generated on-demand and delivered within 24 hours.
+            <p className="text-gray-700">
+              Founded in 2026, we&apos;ve helped thousands of families celebrate birthdays in a magical, memorable way. Whether your child is turning 1 or 12, we create videos that capture their personality and make them feel truly special.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">How It Works</h2>
             <ol className="list-decimal pl-6 text-gray-700 space-y-2">
-              <li>You provide child&apos;s name, age, and achievements</li>
-              <li>We generate a personalized script using AI</li>
-              <li>ElevenLabs generates Santa&apos;s voice (if add-on selected)</li>
-              <li>HeyGen/D-ID creates the video with Santa avatar</li>
-              <li>FFmpeg composes the final video</li>
-              <li>Video is delivered to your email</li>
+              <li>You provide the birthday child&apos;s name, age, and something special about them</li>
+              <li>Our AI creates a personalized birthday script</li>
+              <li>A magical birthday character delivers the message</li>
+              <li>We compose the final video with music and effects</li>
+              <li>The video is delivered to your email within hours</li>
             </ol>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Why Choose Us</h2>
+            <ul className="list-disc pl-6 text-gray-700 space-y-3">
+              <li>
+                <strong>Personalized:</strong> Every video is unique, tailored to the birthday child
+              </li>
+              <li>
+                <strong>Fast Delivery:</strong> Receive your video within hours, not days
+              </li>
+              <li>
+                <strong>High Quality:</strong> Professional AI-generated videos with clear audio and visuals
+              </li>
+              <li>
+                <strong>Affordable:</strong> Starting at just $19 for a magical birthday surprise
+              </li>
+              <li>
+                <strong>Safe:</strong> Content screening ensures appropriate, family-friendly videos
+              </li>
+            </ul>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Quality &amp; Limitations</h2>
             <p className="text-gray-700">
-              AI-generated videos may contain minor inconsistencies in lip-sync, voice tone, or background. We continuously improve our models to provide the best experience.
+              AI-generated videos may contain minor inconsistencies in lip-sync, voice tone, or background. We continuously improve our technology to provide the best experience. If you&apos;re not satisfied, we offer free redos or full refunds for technical issues.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Contact</h2>
             <p className="text-gray-700">
-              Questions about our AI models? Email: <a href="mailto:maviskwan714@gmail.com" className="text-red-600 hover:underline">maviskwan714@gmail.com</a>
+              Questions or feedback? Email: <a href="mailto:maviskwan714@gmail.com" className="text-purple-600 hover:underline">maviskwan714@gmail.com</a>
             </p>
           </section>
         </div>
