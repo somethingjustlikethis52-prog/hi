@@ -126,6 +126,13 @@ export default function PricingPage() {
               <p className="text-gray-600">Most videos are delivered within a few hours. We&apos;ll email you a download link as soon as your video is ready.</p>
             </div>
             <div className="border-b pb-4">
+              <h3 className="font-bold text-lg mb-2">What AI models do you use?</h3>
+              <p className="text-gray-600">
+                We use <strong>Runway Gen-3 Alpha</strong> for video generation, <strong>ElevenLabs Multilingual v2.5</strong> for voice synthesis, and <strong>FFmpeg 6.0</strong> for video composition. Full details on our{" "}
+                <Link href="/about" className="text-purple-600 hover:underline">About page</Link>.
+              </p>
+            </div>
+            <div className="border-b pb-4">
               <h3 className="font-bold text-lg mb-2">Are there bulk discounts?</h3>
               <p className="text-gray-600">Contact us for orders of 10+ videos. We offer special pricing for families and organizations.</p>
             </div>

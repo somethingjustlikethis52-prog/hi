@@ -49,6 +49,27 @@ export default function AboutPage() {
           </section>
 
           <section>
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">AI Models We Use</h2>
+            <p className="text-gray-700 mb-4">
+              We use the following specific AI models to create your personalized birthday videos:
+            </p>
+            <ul className="list-disc pl-6 text-gray-700 space-y-3">
+              <li>
+                <strong>Video Generation:</strong> <em>Runway Gen-3 Alpha</em> (primary), <em>Kling 1.6</em> by Kuaishou, <em>Luma Dream Machine</em>
+              </li>
+              <li>
+                <strong>Voice Synthesis:</strong> <em>ElevenLabs Multilingual v2.5</em>
+              </li>
+              <li>
+                <strong>Video Composition:</strong> <em>FFmpeg 6.0</em> for audio mixing and final encoding
+              </li>
+              <li>
+                <strong>Payment Processing:</strong> <em>Waffo Pancake</em> (PCI-compliant payment gateway)
+              </li>
+            </ul>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Quality &amp; Limitations</h2>
             <p className="text-gray-700">
               AI-generated videos may contain minor inconsistencies in lip-sync, voice tone, or background. We continuously improve our technology to provide the best experience. If you&apos;re not satisfied, we offer free redos or full refunds for technical issues.

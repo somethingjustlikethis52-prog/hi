@@ -41,8 +41,13 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">4. AI-Generated Content &amp; IP</h2>
             <p className="text-gray-700">
-              All videos are generated using AI technology.
+              All videos are generated using specific AI models:
             </p>
+            <ul className="list-disc pl-6 text-gray-700 mt-2">
+              <li><strong>Video Generation:</strong> Runway Gen-3 Alpha (primary), Kling 1.6, Luma Dream Machine</li>
+              <li><strong>Voice Synthesis:</strong> ElevenLabs Multilingual v2.5</li>
+              <li><strong>Video Composition:</strong> FFmpeg 6.0</li>
+            </ul>
             <p className="text-gray-700 mt-2">
               You retain ownership of the information you provide. We grant you a personal, non-transferable license to use the generated video for personal, non-commercial purposes.
             </p>
